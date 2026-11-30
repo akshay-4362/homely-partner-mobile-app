@@ -3,13 +3,19 @@ import { View, Text, TextInput, StyleSheet, TextInputProps, TouchableOpacity } f
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, BorderRadius, Spacing } from '../../theme/colors';
 
-interface Props extends TextInputProps { label?: string; error?: string; password?: boolean; }
+interface Props extends TextInputProps { label?: string; labelIcon?: React.ReactNode; hint?: string; error?: string; password?: boolean; }
 
-export const Input = ({ label, error, password, style, ...props }: Props) => {
+export const Input = ({ label, labelIcon, hint, error, password, style, ...props }: Props) => {
   const [show, setShow] = useState(false);
   return (
     <View style={styles.container}>
-      {label && <Text style={styles.label}>{label}</Text>}
+      {label && (
+        <View style={styles.labelRow}>
+          {labelIcon}
+          <Text style={[styles.label, labelIcon ? styles.labelWithIcon : null]}>{label}</Text>
+        </View>
+      )}
+      {hint && <Text style={styles.hint}>{hint}</Text>}
       <View style={[styles.wrap, error ? styles.wrapError : styles.wrapNormal]}>
         <TextInput style={[styles.input, style]} placeholderTextColor={Colors.textTertiary} secureTextEntry={password && !show} {...props} />
         {password && <TouchableOpacity onPress={() => setShow(!show)} style={styles.eye}><Ionicons name={show ? 'eye-off' : 'eye'} size={20} color={Colors.textTertiary} /></TouchableOpacity>}
@@ -21,7 +27,10 @@ export const Input = ({ label, error, password, style, ...props }: Props) => {
 
 const styles = StyleSheet.create({
   container: { marginBottom: Spacing.md },
-  label: { fontSize: 13, fontWeight: '600', color: Colors.textSecondary, marginBottom: 6 },
+  labelRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 6 },
+  label: { fontSize: 13, fontWeight: '600', color: Colors.textSecondary },
+  labelWithIcon: { marginLeft: 6 },
+  hint: { fontSize: 12, color: Colors.textTertiary, marginTop: -2, marginBottom: 6 },
   wrap: { flexDirection: 'row', alignItems: 'center', borderWidth: 1.5, borderRadius: BorderRadius.md, backgroundColor: Colors.surface },
   wrapNormal: { borderColor: Colors.border },
   wrapError: { borderColor: Colors.error },

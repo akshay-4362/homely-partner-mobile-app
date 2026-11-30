@@ -3,6 +3,7 @@ import {
   View, Text, StyleSheet, ScrollView, TouchableOpacity,
   KeyboardAvoidingView, Platform, Image, Alert,
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { useAppDispatch } from '../hooks/useAppDispatch';
@@ -136,8 +137,10 @@ export const AuthScreen = () => {
             {mode === 'register' && (
               <>
                 <Input
-                  label="Mobile Number"
-                  placeholder="10-digit mobile number"
+                  label="WhatsApp Number"
+                  labelIcon={<Ionicons name="logo-whatsapp" size={16} color="#25D366" />}
+                  hint="Enter the number you use on WhatsApp. We send the OTP there."
+                  placeholder="10-digit WhatsApp number"
                   keyboardType="number-pad"
                   maxLength={10}
                   editable={!phoneToken}
